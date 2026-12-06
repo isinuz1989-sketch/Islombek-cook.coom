@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islom Cook — tez va mazali yetkazib berish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0F5C4A; --green-d:#0A4235; --saffron:#F2A900; --red:#C8323C;
+  --ink:#14231F; --muted:#5E6F6A; --bg:#F4F7F6; --card:#fff; --line:#DCE5E2;
+  --font:'Manrope',system-ui,sans-serif; --display:'Unbounded','Manrope',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-family:var(--display);font-size:20px;font-weight:700;white-space:nowrap}
+.logo span{color:var(--saffron)}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:12px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink)}
+.cart-btn{background:var(--saffron);color:var(--ink);font-weight:800;padding:11px 18px;border-radius:12px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.cart-btn b{background:var(--ink);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+
+/* Hero */
+.hero{background:var(--green);color:#fff;padding:36px 20px 56px}
+.hero-in{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero h1{font-family:var(--display);font-size:clamp(26px,4.5vw,46px);line-height:1.15;max-width:560px}
+.hero p{margin-top:14px;max-width:460px;opacity:.9}
+.hero .perks{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.perks span{background:rgba(255,255,255,.14);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.hero .big{font-size:clamp(80px,16vw,170px);line-height:1}
+
+main{max-width:1180px;margin:-28px auto 60px;padding:0 20px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1.5px solid var(--line);padding:10px 18px;border-radius:99px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(15,92,74,.08)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2{font-family:var(--display);font-size:20px;margin:18px 0 14px}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pic{height:170px;display:grid;place-items:center;font-size:68px;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#eee}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:17px;font-weight:800}
+.info p{font-size:13.5px;color:var(--muted);flex:1}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:800;font-size:17px}
+.add{background:var(--green);color:#fff;font-weight:800;padding:9px 16px;border-radius:10px}
+.add:hover{background:var(--green-d)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* Cart drawer */
+.shade{position:fixed;inset:0;background:rgba(10,20,17,.5);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.shade.open{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+aside.open{transform:none}
+.ah{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ah h2{margin:0}
+.x{background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:18px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .e{font-size:34px}
+.it .n{flex:1;font-weight:700;font-size:15px}
+.it .n small{display:block;color:var(--muted);font-weight:600}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--bg);font-weight:800}
+.foot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--bg)}
+.sum{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.sum.t{font-size:18px;font-weight:800;color:var(--ink)}
+.go{background:var(--saffron);font-weight:800;padding:14px;border-radius:12px;font-size:16px;margin-top:4px}
+.go:disabled{opacity:.5;cursor:not-allowed}
+
+/* Checkout modal */
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.box{background:#fff;border-radius:20px;padding:24px;width:min(440px,100%);display:grid;gap:12px}
+.box label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.box input,.box textarea{padding:12px;border:1.5px solid var(--line);border-radius:10px;width:100%}
+.ok{text-align:center}
+.ok .e{font-size:64px}
+
+footer{background:var(--ink);color:#B9C7C2;text-align:center;padding:26px 20px;font-size:14px}
+@media(max-width:640px){.hero .big{display:none}.logo{font-size:16px}.cart-btn span{display:none}}
+/* Savatga qo'shish animatsiyasi */
+.fly{position:fixed;z-index:60;width:44px;height:44px;font-size:30px;display:grid;place-items:center;pointer-events:none;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1)}}
+.cart-btn.bump{animation:bump .45s}
+.add{transition:background .2s,transform .1s}
+.add:active{transform:scale(.94)}
+.add.added{background:var(--saffron);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cart-btn.bump{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">Islom <span>Cook</span></div>
+    <div class="search"><input id="q" type="search" placeholder="Taom yoki ichimlik qidiring..." aria-label="Qidiruv"></div>
+    <button class="cart-btn" id="openCart" aria-label="Savatni ochish">🛒 <span>Savat</span> <b id="count">0</b></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Salom! Bu Islom Cook restorani</h1>
+      <p>Bokadagi eng yaxshi oshpazlardan palov, lag'mon, somsa va boshqa mazali taomlar.</p>
+      <div class="perks"><span>⏱ 30 daqiqa</span><span>✅ Halol</span><span>🚚 25 000 so'mdan bepul yetkazish</span></div>
+    </div>
+    <div class="big" aria-hidden="true">🍲</div>
+  </div>
+</section>
+
+<main>
+  <div class="cats" id="cats" role="tablist"></div>
+  <h2 id="title">Barcha taomlar</h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© 2026 Islom Cook · Boka · Buyurtma uchun: +998 90 123 45 67</footer>
+
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Savat">
+  <div class="ah"><h2>Sizning savatingiz</h2><button class="x" id="closeCart" aria-label="Yopish">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="sum"><span>Taomlar</span><span id="sub">0</span></div>
+    <div class="sum"><span>Yetkazib berish</span><span id="del">0</span></div>
+    <div class="sum t"><span>Jami</span><span id="tot">0</span></div>
+    <button class="go" id="checkout" disabled>Buyurtma berish</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="box" id="formBox">
+    <h2 style="margin:0">Buyurtmani rasmiylashtirish</h2>
+    <label>Ismingiz <input id="name" placeholder="Masalan, Aziz"></label>
+    <label>Telefon raqam <input id="phone" type="tel" placeholder="+998 90 123 45 67"></label>
+    <label>Manzil <textarea id="addr" rows="2" placeholder="Ko'cha, uy, xonadon"></textarea></label>
+    <p id="err" style="color:var(--red);font-size:14px;font-weight:700"></p>
+    <button class="go" id="confirm">Tasdiqlash</button>
+    <button class="x" style="width:auto;border-radius:10px;padding:10px" id="cancel">Bekor qilish</button>
+  </div>
+  <div class="box ok" id="okBox" style="display:none">
+    <div class="e">✅</div>
+    <h2 style="margin:0">Buyurtma qabul qilindi!</h2>
+    <p id="okText"></p>
+    <button class="go" id="done">Yaxshi</button>
+  </div>
+</div>
+
+<script>
+// ===== Ma'lumotlar =====
+const FREE_FROM = 25000, FEE = 8000;
+const CATS = ['Hammasi','Milliy taomlar','Sho\'rvalar','Fast food','Shirinliklar','Ichimliklar'];
+const FOODS = [
+  {id:1, n:'Islombek Cook palovi', d:'Guruch, sabzi, qo\'y go\'shti, no\'xat', p:42000, c:'Milliy taomlar', e:'🍛', bg:'#FCE9B8', t:'Mashhur', time:25},
+  {id:2, n:'Qo\'l lag\'moni', d:'Qo\'lda cho\'zilgan xamir, go\'sht, sabzavot', p:36000, c:'Milliy taomlar', e:'🍜', bg:'#F9D9CF', time:30},
+  {id:3, n:'Manti (5 dona)', d:'Bug\'da pishgan, qovoqli va go\'shtli', p:35000, c:'Milliy taomlar', e:'🥟', bg:'#E6EFD6', time:30},
+  {id:4, n:'Tandir somsa', d:'Tandirda pishgan, mol go\'shti bilan', p:14000, c:'Milliy taomlar', e:'🥧', bg:'#F6E1BE', t:'Yangi', time:20},
+  {id:5, n:'Shashlik (3 shaxsha)', d:'Ko\'mirda pishirilgan qo\'y go\'shti', p:48000, c:'Milliy taomlar', e:'🍢', bg:'#F3D2CC', time:35},
+  {id:6, n:'Dimlama', d:'Go\'sht va sabzavotlar o\'z sharbatida', p:44000, c:'Milliy taomlar', e:'🍲', bg:'#DCEBDD', time:40},
+  {id:7, n:'Mastava', d:'Guruchli quyuq sho\'rva', p:26000, c:'Sho\'rvalar', e:'🥣', bg:'#FBEBC5', time:25},
+  {id:8, n:'Chuchvara sho\'rva', d:'Mayda chuchvara, yangi ko\'katlar', p:28000, c:'Sho\'rvalar', e:'🍵', bg:'#E3EEF0', time:25},
+  {id:9, n:'Burger Classic', d:'Mol go\'shti kotleti, pishloq, bodring', p:32000, c:'Fast food', e:'🍔', bg:'#F8DEC4', time:20},
+  {id:10, n:'Lavash tovuqli', d:'Tovuq, sabzavot, maxsus sous', p:27000, c:'Fast food', e:'🌯', bg:'#F4E6C8', t:'Mashhur', time:15},
+  {id:11, n:'Pitsa Pepperoni', d:'30 sm, mozzarella va pepperoni', p:75000, c:'Fast food', e:'🍕', bg:'#F6D5CE', time:30},
+  {id:12, n:'Kartoshka fri', d:'Qarsildoq, o\'rtacha porsiya', p:15000, c:'Fast food', e:'🍟', bg:'#FBEBB0', time:15},
+  {id:13, n:'Chak-chak', d:'Asalli an\'anaviy shirinlik, 300 g', p:30000, c:'Shirinliklar', e:'🍯', bg:'#FAE3A8', time:15},
+  {id:14, n:'Napoleon tort (bo\'lak)', d:'Qatlamli, shirin krem bilan', p:18000, c:'Shirinliklar', e:'🍰', bg:'#F7DDE3', time:15},
+  {id:15, n:'Ko\'k choy (choynak)', d:'Issiq, yangi damlangan', p:10000, c:'Ichimliklar', e:'🫖', bg:'#DDEBD3', time:10},
+  {id:16, n:'Ayron 0.5 l', d:'Sovuq, tabiiy', p:9000, c:'Ichimliklar', e:'🥛', bg:'#E7EEF3', time:10},
+  {id:17, n:'Mevali kompot 1 l', d:'Quritilgan mevalardan', p:16000, c:'Ichimliklar', e:'🧃', bg:'#F6DDC9', time:10},
+  {id:18, n:'Pepsi 0.5 l', d:'Sovuq gazlangan ichimlik', p:8000, c:'Ichimliklar', e:'🥤', bg:'#D6E4F5', time:10},
+  {id:19, n:'Coca-Cola 0.5 l', d:'Sovuq gazlangan ichimlik', p:8000, c:'Ichimliklar', e:'🥤', bg:'#F6D3D3', time:10},
+  {id:20, n:'Fanta 0.5 l', d:'Apelsin ta\'mli, sovuq', p:8000, c:'Ichimliklar', e:'🥤', bg:'#FCE0B8', time:10},
+];
+
+// Rasm fayllari: images/ papkasiga shu nomlar bilan .jpg qo'ying
+const SLUG = {1:'palov',2:'lagmon',3:'manti',4:'somsa',5:'shashlik',6:'dimlama',7:'mastava',8:'chuchvara',
+  9:'burger',10:'lavash',11:'pitsa',12:'kartoshka-fri',13:'chak-chak',14:'napoleon',15:'choy',16:'ayron',17:'kompot',18:'pepsi',19:'cola',20:'fanta'};
+
+// ===== Holat =====
+let cat = 'Hammasi', query = '';
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('islomcook') || '{}'); } catch(e) { cart = {}; }
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString('ru-RU').replace(/\u00a0/g,' ') + " so'm";
+
+// ===== Kategoriyalar va taomlar =====
+function drawCats(){
+  $('cats').innerHTML = CATS.map(c =>
+    `<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+function drawFoods(){
+  const list = FOODS.filter(f =>
+    (cat==='Hammasi' || f.c===cat) &&
+    f.n.toLowerCase().includes(query.toLowerCase()));
+  $('title').textContent = cat==='Hammasi' ? 'Barcha taomlar' : cat;
+  $('grid').innerHTML = list.length ? list.map(f => `
+    <article class="card">
+      <div class="pic" style="background:${f.bg}">${f.e}<img src="images/${SLUG[f.id]}.jpg" alt="${f.n}" loading="lazy" onerror="this.remove()"></div>
+      <div class="info">
+        ${f.t ? `<span class="tag">${f.t}</span>` : ''}
+        <h3>${f.n}</h3>
+        <p>${f.d}</p>
+        <div class="meta"><span>⏱ ${f.time} daq</span></div>
+        <div class="row">
+          <span class="price">${money(f.p)}</span>
+          <button class="add" data-add="${f.id}">Qo'shish</button>
+        </div>
+      </div>
+    </article>`).join('')
+    : `<div class="empty">Hech narsa topilmadi. Boshqa nom bilan qidirib ko'ring.</div>`;
+}
+
+// ===== Savat =====
+function save(){ try{ localStorage.setItem('islomcook', JSON.stringify(cart)); }catch(e){} }
+function totals(){
+  const sub = Object.entries(cart).reduce((s,[id,q]) => s + FOODS.find(f=>f.id==id).p * q, 0);
+  const del = sub === 0 ? 0 : (sub >= FREE_FROM ? 0 : FEE);
+  return {sub, del, tot: sub + del};
+}
+function drawCart(){
+  const ids = Object.keys(cart);
+  $('count').textContent = ids.reduce((s,id)=>s+cart[id],0);
+  $('items').innerHTML = ids.length ? ids.map(id => {
+    const f = FOODS.find(x=>x.id==id);
+    return `<div class="it">
+      <div class="e">${f.e}</div>
+      <div class="n">${f.n}<small>${money(f.p*cart[id])}</small></div>
+      <div class="qty">
+        <button data-dec="${id}" aria-label="Kamaytirish">−</button>
+        <b>${cart[id]}</b>
+        <button data-inc="${id}" aria-label="Ko'paytirish">+</button>
+      </div></div>`;
+  }).join('') : `<div class="empty">Savat bo'sh. Menyudan taom tanlang.</div>`;
+  const t = totals();
+  $('sub').textContent = money(t.sub);
+  $('del').textContent = t.sub===0 ? '—' : (t.del===0 ? 'Bepul' : money(t.del));
+  $('tot').textContent = money(t.tot);
+  $('checkout').disabled = ids.length === 0;
+  save();
+}
+const openCart = o => { $('cart').classList.toggle('open',o); $('shade').classList.toggle('open',o); };
+
+// ===== Hodisalar =====
+$('cats').onclick = e => { const c = e.target.dataset.c; if(c){ cat=c; drawCats(); drawFoods(); } };
+$('q').oninput = e => { query = e.target.value; drawFoods(); };
+$('grid').onclick = e => {
+  const id = e.target.dataset.add;
+  if(id){ cart[id] = (cart[id]||0)+1; drawCart(); flyToCart(e.target, FOODS.find(f=>f.id==id)); }
+};
+
+// Taom savatga uchib borish animatsiyasi
+function flyToCart(btn, food){
+  const cartBtn = $('openCart');
+  cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
+  btn.textContent = "✓ Qo'shildi"; btn.classList.add('added');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = "Qo'shish"; btn.classList.remove('added'); }, 1000);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const a = btn.getBoundingClientRect(), b = cartBtn.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'fly';
+  const photo = btn.closest('.card').querySelector('img');
+  if(photo) el.style.backgroundImage = `url("${photo.src}")`; else el.textContent = food.e;
+  el.style.left = (a.left + a.width/2 - 22) + 'px';
+  el.style.top = (a.top + a.height/2 - 22) + 'px';
+  document.body.appendChild(el);
+  const dx = b.left + b.width/2 - (a.left + a.width/2);
+  const dy = b.top + b.height/2 - (a.top + a.height/2);
+  el.animate([
+    {transform:'translate(0,0) scale(1)', opacity:1},
+    {transform:`translate(${dx*0.45}px,${dy*0.45-70}px) scale(1.15)`, opacity:1, offset:.4},
+    {transform:`translate(${dx}px,${dy}px) scale(.25)`, opacity:.4}
+  ], {duration:700, easing:'ease-in'}).onfinish = () => el.remove();
+}
+$('items').onclick = e => {
+  const inc = e.target.dataset.inc, dec = e.target.dataset.dec;
+  if(inc) cart[inc]++;
+  if(dec){ cart[dec]--; if(cart[dec]<=0) delete cart[dec]; }
+  drawCart();
+};
+$('openCart').onclick = () => openCart(true);
+$('closeCart').onclick = $('shade').onclick = () => openCart(false);
+$('checkout').onclick = () => { openCart(false); $('formBox').style.display='grid'; $('okBox').style.display='none'; $('modal').classList.add('open'); };
+$('cancel').onclick = () => $('modal').classList.remove('open');
+$('confirm').onclick = () => {
+  const n = $('name').value.trim(), p = $('phone').value.trim(), a = $('addr').value.trim();
+  if(n.length < 2 || p.replace(/\D/g,'').length < 9 || a.length < 4){
+    $('err').textContent = "Ism, telefon raqam va manzilni to'liq kiriting.";
+    return;
+  }
+  $('err').textContent = '';
+  const t = totals();
+  $('okText').textContent = `${n}, buyurtmangiz uchun rahmat! Jami: ${money(t.tot)}. Tez orada ${p} raqamiga qo'ng'iroq qilamiz.`;
+  cart = {}; drawCart();
+  $('formBox').style.display='none'; $('okBox').style.display='grid';
+};
+$('done').onclick = () => $('modal').classList.remove('open');
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ openCart(false); $('modal').classList.remove('open'); } });
+
+drawCats(); drawFoods(); drawCart();
+</script>
+</body>
+</html>
